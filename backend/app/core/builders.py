@@ -54,7 +54,6 @@ def _case_sensitive(source: WikiSource) -> bool:
 def _articles_for_titles(
     source: WikiSource, titles: Sequence[str], report: dict[str, Any], limits: Limits
 ) -> Iterator[Page]:
-    """Look titles up and yield each main-namespace page once, in the order asked for."""
     seen: set[int] = set()
     for group in chunked(titles, LOOKUP_GROUP):
         found = lookup(source, group)
@@ -86,7 +85,7 @@ def _articles_for_titles(
 def pasted(source: WikiSource, params: Mapping[str, object], limits: Limits) -> BuildResult:
     raw = _strings(params, "titles")
     case_sensitive = _case_sensitive(source)
-    report: dict[str, Any] = {"input": len(raw), "found": 0, "redirected": 0}
+    report: dict[str, Any] = {"input": len(raw), "found": 0, "redirected": 0, "duplicates": 0}
     titles: list[str] = []
     seen: set[str] = set()
     for item in raw:
@@ -96,7 +95,8 @@ def pasted(source: WikiSource, params: Mapping[str, object], limits: Limits) -> 
         elif title not in seen:
             seen.add(title)
             titles.append(title)
-    report["duplicates"] = len(raw) - len(titles) - len(report.get("invalid", []))
+        else:
+            report["duplicates"] += 1
     return BuildResult(_articles_for_titles(source, titles, report, limits), report)
 
 
@@ -172,8 +172,6 @@ def wikidata(source: WikiSource, params: Mapping[str, object], limits: Limits) -
 
 
 def _item_id(row: Mapping[str, str]) -> str | None:
-    """The item a result row is about: the ?item variable if the query has one, otherwise the
-    first variable that holds a Wikidata entity."""
     preferred = [row["item"]] if "item" in row else []
     for value in [*preferred, *row.values()]:
         match = WIKIDATA_ITEM.match(value)

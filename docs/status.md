@@ -1,8 +1,11 @@
 # Project status
 
-Last updated: 2026-11-02. Update at the end of every work session.
+Last updated: 2026-12-26. Update at the end of every work session.
 
 ## Where we are
+
+Pasted lists count duplicate titles separately from invalid entries, even when the invalid
+entries exceed the report sample limit.
 
 - **M1 Skeleton:** done (PR #1, #9).
 - **M2 Builders:** infrastructure done (PR #10): Wikimedia client (`app/wiki`), shared types
@@ -37,9 +40,9 @@ Last updated: 2026-11-02. Update at the end of every work session.
 - **Site:** 13 public pages, Fraunces/Geist type, torch cursor with grab states, draggable example
   shelf, brand emblem icons, security.txt, contact details (support@ahmershah.dev,
   ahmershah.dev) (PR #11). The `/app` page signs in, creates, builds and deletes lists.
-- **Repo:** only `main`, no open PRs. `main` requires `backend`, `frontend`, `codeql (python)`
+- **Repo:** `main` requires `backend`, `frontend`, `codeql (python)`
   and `codeql (javascript-typescript)`, squash merges, linear history.
-- Tests: 196 backend (MariaDB 11.4 + Redis), 38 frontend.
+- Tests: 198 backend (MariaDB and Redis), 38 frontend.
 - **Dependencies (2026-11-02):** libzim 4.0.0 (`add_illustration` now takes the bytes first),
   redis 8.10-alpine, Actions group bumped. M5 is complete; M6 deploy and the pre-launch tests
   remain.

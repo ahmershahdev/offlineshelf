@@ -63,6 +63,13 @@ class TestPasted:
             "not_articles": ["Special:Search", "Portal:Physics"],
         }
 
+    def test_invalid_titles_beyond_the_sample_are_not_duplicates(self) -> None:
+        invalid = ["_"] * (builders.REPORT_SAMPLE + 1)
+        result = pasted(self.wiki(), {"titles": [*invalid, "physics", "Physics"]}, LIMITS)
+        assert titles(result) == ["Physics"]
+        assert result.report["invalid_total"] == len(invalid)
+        assert result.report["duplicates"] == 1
+
     def test_normalised_spellings_are_followed_before_redirects(self) -> None:
         result = pasted(self.wiki(), {"titles": ["uk"]}, LIMITS)
         assert titles(result) == ["United Kingdom"]
